@@ -1,0 +1,59 @@
+{
+  "C_Cpp.intelliSenseEngine": "default",
+  "idf.espIdfPathWin": "e:\\11_ESP32\\v5.5\\esp-idf",
+  "idf.pythonInstallPath": "e:\\11_ESP32\\tool\\tools\\idf-python\\3.11.2\\python.exe",
+  "idf.openOcdConfigs": [
+    "board/esp32s3-builtin.cfg"
+  ],
+  "idf.portWin": "COM20",
+  "idf.toolsPathWin": "e:\\11_ESP32\\tool",
+  "idf.customExtraVars": {
+    "IDF_TARGET": "esp32s3"
+  },
+  "clangd.path": "e:\\11_ESP32\\tool\\tools\\esp-clang\\esp-19.1.2_20250312\\esp-clang\\bin\\clangd.exe",
+  "clangd.arguments": [
+    "--background-index",
+    "--query-driver=e:\\11_ESP32\\tool\\tools\\xtensa-esp-elf\\esp-14.2.0_20241119\\xtensa-esp-elf\\bin\\xtensa-esp32-elf-gcc.exe",
+    "--compile-commands-dir=${workspaceFolder}\\build"
+  ],
+  "idf.flashType": "UART",
+  "files.associations": {
+    "*.c": "c",
+    "cstdint": "cpp",
+    "compare": "cpp",
+    "device_imu660ra.h": "c",
+    "gpio.h": "c",
+    "soc_caps.h": "c",
+    "freertos.h": "c",
+    "inttypes.h": "c",
+    "task.h": "c",
+    "queue.h": "c",
+    "format": "c",
+    "numbers": "c",
+    "array": "cpp",
+    "string": "cpp",
+    "string_view": "cpp",
+    "span": "cpp",
+    "common_typedef.h": "c",
+    "string.h": "c",
+    "spi_master.h": "c",
+    "spi_common.h": "c",
+    "driver_spi.h": "c",
+    "device_ips200.h": "c",
+    "device_imu660ra_config_flie.h": "c",
+    "device_imu963ra.h": "c",
+    "sdkconfig.h": "c",
+    "matrix.h": "c",
+    "my_gyro.h": "c",
+    "math.h": "c",
+    "attitude.h": "c",
+    "quaternionekf.h": "c",
+    "ekf_platform.h": "c",
+    "driver_mcpwm.h": "c",
+    "mcpwm.h": "c",
+    "esp_log.h": "c",
+    "ledc.h": "c",
+    "pcnt.h": "c"
+  },
+  "idf.monitorPort": "COM18"
+}
