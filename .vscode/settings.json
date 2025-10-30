@@ -53,7 +53,12 @@
     "mcpwm.h": "c",
     "esp_log.h": "c",
     "ledc.h": "c",
-    "pcnt.h": "c"
+    "pcnt.h": "c",
+    "nvs_flash.h": "c",
+    "bitset": "c",
+    "driver_flash.h": "c",
+    "pulse_cnt.h": "c",
+    "common_headfile.h": "c"
   },
   "idf.monitorPort": "COM18"
 }

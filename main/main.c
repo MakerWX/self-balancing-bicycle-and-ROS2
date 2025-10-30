@@ -46,19 +46,19 @@ void app_main(void)
     Attitude_Init();
     display_init();
     display_clear();
+    flash_init();
 
-    gpio_init(1,GPO,1,GPO_PUSH_PULL);
+
     // // 初始化定时器 1秒进入回调函数一次
     // imu_queue = timerInitConfig(1);
-    gpio_set_level(1, 1);
+
     //RTOS INIT
     xTaskCreate(Menu_Task,"Menu_Task",4096,NULL,1,NULL);
     // xTaskCreate(IMU_Task,"IMU_Task",2048,NULL,2,NULL);
 
     while (1) 
     {
-        
-        // printf("%.1f,%.1f,%.1f\r\n",eulerAngle.pitch,eulerAngle.yaw,eulerAngle.roll);
+    
         system_delay_ms(10);
     }
 }

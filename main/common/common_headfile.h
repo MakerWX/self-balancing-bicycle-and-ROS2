@@ -18,6 +18,7 @@
 #include "driver_spi.h"
 #include "driver_system.h"
 #include "driver_timer.h"
+#include "driver_flash.h"
 //device
 #include "device_bldc_controler.h"
 #include "device_imu963ra.h"
