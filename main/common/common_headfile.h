@@ -19,10 +19,14 @@
 #include "driver_system.h"
 #include "driver_timer.h"
 #include "driver_flash.h"
+#include "driver_uart.h"
 //device
 #include "device_bldc_controler.h"
 #include "device_imu963ra.h"
 #include "device_IPS200.h"
+#include "device_key.h"
+#include "device_lora3a22.h"
+#include "device_servo.h"
 //gryo
 #include "Attitude.h"
 #include "EKF_Platform.h"
@@ -30,6 +34,11 @@
 #include "matrix.h"
 #include "my_gyro.h"
 #include "QuaternionEKF.h"
+//menu
+#include "menu.h"
+//control
+#include "control.h"
+#include "pid.h"
 
 
 #endif 

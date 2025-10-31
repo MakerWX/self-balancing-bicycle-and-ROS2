@@ -5,15 +5,22 @@
 一辆动量轮驱动的自平衡单车，通过Wi-Fi/蓝牙和上位机连接，使用ros2在虚拟环境中显示车辆状态。通过上位机遥控或实体遥控器实现操控。
 
 ## 开发日志
-### 10.26
-    Driver:flash
+### 10.31
+    Driver:Uart
+    Device:lora3a22、servo
+    Code:pid
 
-### 10.25
+### 10.30
+    Driver:flash
+    Device:encoder
+    Code:menu
+
+### 10.29
     Common：headfile
     Driver：pwm、gpio、encoder
     Device：BLDCcontroller
 
-### 10.26
+### 10.28
     Code：gryoEKF
     Driver：timer
 

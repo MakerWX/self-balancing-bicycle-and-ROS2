@@ -58,7 +58,14 @@
     "bitset": "c",
     "driver_flash.h": "c",
     "pulse_cnt.h": "c",
-    "common_headfile.h": "c"
+    "common_headfile.h": "c",
+    "menu.h": "c",
+    "common_font.h": "c",
+    "driver_pwm.h": "c",
+    "driver_encoder.h": "c",
+    "uart.h": "c",
+    "device_lora3a22.h": "c",
+    "regex": "c"
   },
   "idf.monitorPort": "COM18"
 }
