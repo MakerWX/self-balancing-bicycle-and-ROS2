@@ -13,7 +13,7 @@
  * @传入参数        resolution_hz=定时器的分辨率  alarm_count=触发警报事件的目标计数值
  * @函数返回        创建的定时器回调队列
  */
-QueueHandle_t timerInitConfig(uint32_t ms);
-
+QueueHandle_t IMUtimerInitConfig(uint32_t ms);
+QueueHandle_t ControltimerInitConfig(uint32_t ms);
 
 #endif

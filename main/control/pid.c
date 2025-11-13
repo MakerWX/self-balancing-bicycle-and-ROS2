@@ -5,15 +5,28 @@
 ********************************************************************************************************************/
 #include "pid.h"
 
-pid_param_t P_gyro_x= {0 ,0 ,0 ,8000 ,0,0,0,0,0,0,0,0,0};  //2.0 0 0 0  x轴角速度环
-pid_param_t P_go_speed=  {0 ,0 ,0 ,7000 ,0,0,0,0,0,0,0,0,0};   //2.0 0 0 0 后轮速度环
-pid_param_t P_angle_x= {0 ,0 ,0 ,9000 ,0,0,0,0,0,0,0,0,0};  //275.0 1.0 0 200 x轴角度环
-pid_param_t P_speed=  {0 ,0 ,0 ,8000 ,0,0,0,0,0,0,0,0,0};  //0.13 0 0.006 100 飞轮速度环
-pid_param_t P_servo_balance=  {0 ,0 ,0 ,50 ,0,0,0,0,0,0,0,0,0};    //2.0 0 0 0 舵机融合环
-pid_param_t P_servo=  {0 ,0 ,0 ,50 ,0,0,0,0,0,0,0,0,0}; //舵机循迹环
+pid_param_t P_gyro_x= {0 ,0 ,0 ,10000 ,0,0,0,0,8000,0,0,0,0};  //2.0 0 0 0  x轴角速度环
+pid_param_t P_go_speed=  {0 ,0 ,0  ,0,0,0,0,0,7000,0,0,0,0};   //2.0 0 0 0 后轮速度环
+pid_param_t P_angle_x= {0 ,0 ,0 ,100 ,0,0,0,0,900,0,0,0,0};  //275.0 1.0 0 200 x轴角度环
+pid_param_t P_speed=  {0 ,0 ,0  ,2000,0,0,0,0,8000,0,0,0,0};  //0.13 0 0.006 100 飞轮速度环
+pid_param_t P_servo_balance=  {0 ,0 ,0 ,0,0,0,0,0,50 ,0,0,0,0};    //2.0 0 0 0 舵机融合环
+pid_param_t P_servo=  {0 ,0 ,0  ,0,0,0,0,0,50 ,0,0,0,0}; //舵机循迹环
 
 LowPassFilter  lpf_current_gyro;
 LowPassFilter  lpf_current_gyro_z;
+
+
+void PidReset(pid_param_t * pid)
+{
+  pid->out_p     = 0;
+  pid->out_i     = 0;
+  pid->out_d     = 0;
+  pid->out       = 0;
+  pid->integrator= 0;
+  pid->last_error= 0;
+  pid->last_derivative   = 0;
+  pid->last_t    = 0;
+}
 
 // pid参数初始化函数
 void PidInit(pid_param_t * pid)
@@ -42,7 +55,7 @@ float angle_velocity_Loc(pid_param_t * pid, float error)
 
 
   pid->out_p = pid->kp * error;
-//  pid->out_i = pid->ki * pid->integrator;
+ pid->out_i = pid->ki * pid->integrator;
   pid->out_d = pid->kd * (error - pid->last_error);
 
   pid->last_error = error;
@@ -72,7 +85,7 @@ float angle_Loc(pid_param_t * pid, float error,float kgyro)
   return pid->out;
 }
 //飞轮位置式速度环
-#define alpha1 0.55
+#define alpha1 0.3
 float velocityLoc(pid_param_t * pid, float error)
 {
 
@@ -84,9 +97,9 @@ float velocityLoc(pid_param_t * pid, float error)
   pid->integrator = _constrain(pid->integrator, -pid->imax, pid->imax);
 
 
-  pid->out_p = pid->kp * error;
-  pid->out_i = pid->ki * pid->integrator;
-  pid->out_d = pid->kd * (error - pid->last_error);
+  pid->out_p = pid->kp*0.001 * error;
+  pid->out_i = pid->ki*0.001 * pid->integrator;
+  pid->out_d = pid->kd*0.001 * (error - pid->last_error);
 
   pid->last_error = error;
 

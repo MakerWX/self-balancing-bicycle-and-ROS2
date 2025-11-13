@@ -5,17 +5,17 @@
 #include "driver_encoder.h"
 #include "driver_gpio.h"
 
-#define MotorA_DIR GPIO_NUM_1
-#define MotorA_PWM GPIO_NUM_2
+#define MotorA_DIR GPIO_NUM_13
+#define MotorA_PWM GPIO_NUM_7
 #define MotorA_PWM_CH 0
-#define MotorB_DIR GPIO_NUM_3
-#define MotorB_PWM GPIO_NUM_4
+#define MotorB_DIR GPIO_NUM_4
+#define MotorB_PWM GPIO_NUM_3
 #define MotorB_PWM_CH 1
 
-#define EncoderA_DIR GPIO_NUM_5
-#define EncoderA_PNC GPIO_NUM_6
-#define EncoderB_DIR GPIO_NUM_7
-#define EncoderB_PNC GPIO_NUM_8
+#define EncoderA_DIR GPIO_NUM_6
+#define EncoderA_PNC GPIO_NUM_5
+#define EncoderB_DIR GPIO_NUM_2
+#define EncoderB_PNC GPIO_NUM_1
 
 typedef enum{
     MotorA,

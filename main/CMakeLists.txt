@@ -26,6 +26,6 @@ idf_component_register(
 
     "menu/menu.c"
 
-    "control/control.c"
+    "control/car_control.c"
     "control/pid.c"
     INCLUDE_DIRS "." "./common" "./device""./driver""./gyro""./menu""./control")

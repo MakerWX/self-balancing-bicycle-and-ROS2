@@ -5,7 +5,7 @@
   "idf.openOcdConfigs": [
     "board/esp32s3-builtin.cfg"
   ],
-  "idf.portWin": "COM20",
+  "idf.portWin": "COM3",
   "idf.toolsPathWin": "e:\\11_ESP32\\tool",
   "idf.customExtraVars": {
     "IDF_TARGET": "esp32s3"
@@ -65,7 +65,14 @@
     "driver_encoder.h": "c",
     "uart.h": "c",
     "device_lora3a22.h": "c",
-    "regex": "c"
+    "regex": "c",
+    "device_servo.h": "c",
+    "chrono": "c",
+    "device_key.h": "c",
+    "stdio.h": "c",
+    "control.h": "c",
+    "pid.h": "c"
   },
-  "idf.monitorPort": "COM18"
+  "idf.monitorPort": "COM18",
+  "C_Cpp.errorSquiggles": "disabled"
 }

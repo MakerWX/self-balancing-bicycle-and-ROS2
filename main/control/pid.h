@@ -53,6 +53,6 @@ float angle_Loc(pid_param_t * pid, float error,float kgyro);//位置式角度环
 float velocityLoc(pid_param_t * pid, float error);
 float PidIncCtrl(pid_param_t * pid, float error);//增量式pid
 void Pid_Servo(pid_param_t * pid, float error,int16 gyro);
-
+void PidReset(pid_param_t * pid);
 
 #endif

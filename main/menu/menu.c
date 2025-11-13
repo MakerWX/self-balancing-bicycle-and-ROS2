@@ -43,44 +43,48 @@ int add_int[5] = {10000,1000,100,10,1};
 /**************** 数据分类配置 ****************/
 
 /*----------- 速度控制参数 -----------*/
-#define SPEED_PARAMS_LEN 20
+#define MODE_PARAMS_LEN 3
 
-CustomData speed_params[SPEED_PARAMS_LEN] = {
-    // {&base_speed,           data_int16_show,    "Base Speed",       add_int16, 5,0},
+CustomData mode_params[MODE_PARAMS_LEN] = {
+    {&server_err,         data_float_show, "Servo_err",     add_float, 3,2},
+    {&mechanical_angle,   data_float_show, "mid_angle",     add_float, 3,2},
+    {&active_angle,       data_float_show, "active_angle",  add_float, 3,2},
 };
 
-/*----------- PID控制参数 -----------*/
-#define PID_PARAMS_LEN 18
+/*----------- PID控制参数 ----------*/
+#define PID_PARAMS_LEN 12
 
 CustomData pid_params[PID_PARAMS_LEN] = {
-        //方向环
-    // {&P_direction.kp,    data_float_show, "Dir KP",        add_float, 3,2},
-    // {&P_direction.kp2,   data_float_show, "Dir KP2",       add_float, 3,2},
-    // {&P_direction.kd,    data_float_show, "Dir KD",        add_float, 3,2},
-    // {&P_direction.kd2,   data_float_show, "Dir KD2",       add_float, 3,2},
-    // //yaw角速度环
-    // {&P_yaw_gyro.kp,     data_float_show, "Yaw_gyro KP",   add_float, 3,2},
-    // {&P_yaw_gyro.ki,     data_float_show, "Yaw_gyro KI",   add_float, 3,2},
-    // {&P_yaw_gyro.kd,     data_float_show, "Yaw_gyro KD",   add_float, 3,2},
-    // {&kturn,             data_float_show, "Kturn",         add_float, 3,2},
+    //roll角速度环
+    {&P_gyro_x.kp,        data_float_show, "Roll_gyro KP",   add_float, 3,2},
+    {&P_gyro_x.ki,        data_float_show, "Roll_gyro KI",   add_float, 3,2},
+    {&P_gyro_x.kd,        data_float_show, "Roll_gyro KD",   add_float, 3,2},
+    //roll角度环
+    {&P_angle_x.kp,       data_float_show, "Roll_angle KP",  add_float, 3,2},
+    {&P_angle_x.ki,       data_float_show, "Roll_angle KI",  add_float, 3,2},
+    {&P_angle_x.kd,       data_float_show, "Roll_angle KD",  add_float, 3,2},
+    //roll速度环
+    {&P_speed.kp,         data_float_show, "Roll_speed KP",  add_float, 3,2},
+    {&P_speed.ki,         data_float_show, "Roll_speed KI",  add_float, 3,2},
+    
+    //舵机融合环
+    {&P_servo_balance.kp, data_float_show, "Ser_bal KP",     add_float, 3,2},
+    {&P_servo_balance.kd, data_float_show, "Ser_bal KD",     add_float, 3,2},
+    //舵机转向环
+    {&P_servo.kp,         data_float_show, "Dir KP",         add_float, 3,2},
+    {&P_servo.kd,         data_float_show, "Dir KD",         add_float, 3,2},
 
-    // {&P_pit_gyro.kp,     data_float_show, "Pit_gyro KP",   add_float, 3,2},
-    // {&P_pit_gyro.ki,     data_float_show, "Pit_gyro KI",   add_float, 3,2},
-    // {&P_pit_gyro.kd,     data_float_show, "Pit_gyro KD",   add_float, 3,2},
-
-    // {&P_pit_angle.kp,    data_float_show, "Pit_angle KP",   add_float, 3,2},
-    // {&P_pit_angle.kd,    data_float_show, "Pit_angle KD",   add_float, 3,2},
 
 };
 
 /**************** 分类索引 ****************/
 CustomData *category_data[DATA_CATEGORY_COUNT] = {
-    speed_params,
+    mode_params,
     pid_params,
 };
 
 const int category_size[DATA_CATEGORY_COUNT] = {
-        SPEED_PARAMS_LEN,
+        MODE_PARAMS_LEN,
         PID_PARAMS_LEN,
 };
 
@@ -114,19 +118,34 @@ PMainMenu Now_Menu;                                         //目前的多级菜
 
 void Stop()
 {
-
-
+    if(car_state == balance_state )
+    {
+        car_state = stop_state;
+    }
 }
-
 
 void Remote()
 {
-
+    if(car_state == stop_state )
+    {
+        car_state = remote_state;
+    }
+    else if(car_state == remote_state )
+    {
+        car_state = stop_state;
+    }
 }
 
 void Run()
 {
-
+    if(car_state == stop_state )
+    {
+        car_state = balance_state;
+    }
+    else if(car_state == balance_state )
+    {
+        car_state = stop_state;
+    }
 }
 
 void Write_data_0()
@@ -162,7 +181,7 @@ void Menu_Init(void)
     dataList->head = mainMenu;
     dataList->up = NULL; // 最后一个同级菜单
     dataList->down = &menuItems[2];
-    dataList->enter = &menuItems[6]; // 数据子菜单
+    dataList->enter = &menuItems[4]; // 数据子菜单
     dataList->type = list_menu;
     dataList->stage = 1;
     dataList->order = 0;
@@ -177,7 +196,7 @@ void Menu_Init(void)
     runMenu->type = func_menu;
     runMenu->stage = 1;
     runMenu->order = 1;
-    runMenu->name = "RUN";
+    runMenu->name = "BALANCE";
     runMenu->content.function = Run; // 需要实现
 
     // REMOTE 功能菜单3
@@ -194,11 +213,11 @@ void Menu_Init(void)
 
 
     /**************** 第2层：数据菜单的子菜单 ****************/
-
-    // Speed 数据菜单4
-    MainMenu* speedData = &menuItems[idx++];
-    // PID 数据菜单5
+    // PID 数据菜单4
     MainMenu* pidData = &menuItems[idx++];
+    // Speed 数据菜单5
+    MainMenu* speedData = &menuItems[idx++];
+
 
 
     pidData->head = dataList;
@@ -213,13 +232,13 @@ void Menu_Init(void)
 
     speedData->head = dataList;
     speedData->up = pidData;
-    speedData->down = &menuItems[8];
+    speedData->down = &menuItems[6];
     speedData->type = data_menu;
     speedData->stage = 2;
     speedData->order = 1;
-    speedData->name = "Speed";
-    speedData->content.data_items = speed_params;
-    speedData->data_class = SPEED_PARAMS;
+    speedData->name = "Mode";
+    speedData->content.data_items = mode_params;
+    speedData->data_class = MODE_PARAMS;
 
 
     // WRITE 功能菜单6
@@ -230,20 +249,20 @@ void Menu_Init(void)
     writeFlash->up = speedData;
     writeFlash->down = readFlash;
     writeFlash->enter = NULL;
-    writeFlash->type = list_menu;
+    writeFlash->type = func_menu;
     writeFlash->stage = 2;
-    writeFlash->order = 3;
+    writeFlash->order = 2;
     writeFlash->name = "WRITE";
-   writeFlash->content.function = Write_data_0;
+    writeFlash->content.function = Write_data_0;
 
 
     readFlash->head = dataList;
     readFlash->up = writeFlash;
     readFlash->down = NULL; // 环形链表尾部
     readFlash->enter = NULL;
-    readFlash->type = list_menu;
+    readFlash->type = func_menu;
     readFlash->stage = 2;
-    readFlash->order = 4;
+    readFlash->order = 3;
     readFlash->name = "READ";
     readFlash->content.function = Read_data_0;
 
@@ -394,7 +413,7 @@ void Menu_Up()                                  //上升键操作
                     case data_uint32_show:
                     {
 
-                        *((uint32 *)temp_data_1->data_ptr) +=  *((uint32 *)temp_data_1->add_step+data_digit);
+                        *((uint32 *)temp_data_1->data_ptr) +=  *((uint32 *)temp_data_1->add_step+data_digit);   
                         break;
                     }
                     case data_disshow:
@@ -665,7 +684,23 @@ int high_row = 35;
 void Common_Show(void)
 {
     // ips200_set_color(RGB565_RED,RGB565_BLACK);
-   
+    if(car_state == balance_state)
+        show_string(17*FONT_W, 0, "Bal"); 
+    else if(car_state == stop_state)
+        show_string(17*FONT_W, 0, "Stop"); 
+    else if(car_state == remote_state)
+        show_string(17*FONT_W, 0, "Remote"); 
+    show_string(0, 7, "Pit:"); show_float(5*FONT_W,7,eulerAngle.pitch,3,2);
+    show_string(0, 8, "Yaw:"); show_float(5*FONT_W,8,eulerAngle.yaw,3,2);
+    show_string(0, 9, "Rol:"); show_float(5*FONT_W,9,eulerAngle.roll,3,2);
+    show_string(0, 10, "new:"); show_float(5*FONT_W,10,P_speed.out+eulerAngle.roll-mechanical_angle-active_angle*(servo_angle-90),3,2);
+    
+    show_string(13*FONT_W, 7, "M1_speed:"); show_int(24*FONT_W,7,EncoderA_counts,3);
+    show_string(13*FONT_W, 8, "M1_pwm:");   show_int(24*FONT_W,8,MotorA_speed,4);
+    show_string(13*FONT_W, 9, "M2_speed:"); show_int(24*FONT_W,9,EncoderB_counts,3);
+    show_string(13*FONT_W, 10, "M2_pwm:");  show_int(24*FONT_W,10,MotorB_speed,4);
+    show_string(13*FONT_W, 11, "Servo:");  show_int(24*FONT_W,11,servo_angle,4);
+
 }
 
 void Key_operation()                            //配合KEY.h使用
@@ -674,6 +709,7 @@ void Key_operation()                            //配合KEY.h使用
     {
         display_clear();
         Menu_Back();
+        // printf("Key1\r\n");
         key_clear_state(KEY_1);
         key_press_state[KEY_1]=0;
     }
@@ -681,6 +717,7 @@ void Key_operation()                            //配合KEY.h使用
     {
         display_clear();
         Menu_Enter();
+        // printf("Key2\r\n");
         key_clear_state(KEY_2);
         key_press_state[KEY_2]=0;
     }
@@ -688,12 +725,14 @@ void Key_operation()                            //配合KEY.h使用
     {
         Menu_Up();
         key_clear_state(KEY_3);
+        // printf("Key3\r\n");
         key_press_state[KEY_3]=0;
     }
     else if(key_press_state[KEY_4]==1)
     {
         Menu_Down();
         key_clear_state(KEY_4);
+        // printf("Key4\r\n");
         key_press_state[KEY_4]=0;
     }
 }

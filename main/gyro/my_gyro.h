@@ -17,18 +17,17 @@
 #define RAD_TO_DEG 57.2958f
 #include "common_typedef.h"
 #include "device_imu963ra.h"
-extern float pit,yaw,rol;
 extern int GyroOffset_init;
 //朝前x朝左y朝上z
 
-#define gyro_acc_x      (imu963ra_acc_x)
-#define gyro_acc_y      (imu963ra_acc_y)
+#define gyro_acc_x      (-imu963ra_acc_y)
+#define gyro_acc_y      (imu963ra_acc_x)
 #define gyro_acc_z      (imu963ra_acc_z)
-#define gyro_gyro_x     (imu963ra_gyro_x)
-#define gyro_gyro_y     (imu963ra_gyro_y)
+#define gyro_gyro_x     (-imu963ra_gyro_y)
+#define gyro_gyro_y     (imu963ra_gyro_x)
 #define gyro_gyro_z     (imu963ra_gyro_z)
-#define gyro_mag_x      (imu963ra_mag_x)
-#define gyro_mag_y      (imu963ra_mag_y)
+#define gyro_mag_x      (imu963ra_mag_y)
+#define gyro_mag_y      (imu963ra_mag_x)
 #define gyro_mag_z      (imu963ra_mag_z)
 #define get_gyro()      imu963ra_get_gyro()
 #define get_accdata()   imu963ra_get_acc()

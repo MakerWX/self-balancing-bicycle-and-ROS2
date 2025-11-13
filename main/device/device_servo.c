@@ -1,11 +1,13 @@
 #include "device_servo.h"
 
+//extern
 float servo_angle=90;//舵机旋转角度 90为正中间
-float server_err=-1;//软件零位矫正
+float server_err=0;//软件零位矫正
+float aim_servo_angle=90;
 
 void Servo_init(void)
 {
-    pwm_init(0, SERVO_MOTOR_FREQ, SERVO_MOTOR_PWM_CH,SERVO_MOTOR_PWM);
+    pwm_init(1, SERVO_MOTOR_FREQ, SERVO_MOTOR_PWM_CH,SERVO_MOTOR_PWM);
 }
 
 void Servo_Set(float angle)

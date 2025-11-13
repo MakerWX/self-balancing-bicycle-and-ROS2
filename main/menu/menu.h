@@ -2,8 +2,6 @@
 #define _menu_h
 
 #include "common_headfile.h"
-
-
 typedef enum Menu_type{
 
     list_menu,                      
@@ -32,7 +30,7 @@ typedef enum Data_type{
  
 
 typedef enum {
-    SPEED_PARAMS,        
+    MODE_PARAMS,        
     PID_PARAMS,          
     DATA_CATEGORY_COUNT 
 } DataCategory;

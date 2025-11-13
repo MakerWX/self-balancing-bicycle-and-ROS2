@@ -69,8 +69,21 @@ void flash_buffer_write(void)
 {
     flash_buffer_clear();
 
-    flash_union_buffer[0].float_type = test;
-
+    flash_union_buffer[0].float_type = P_gyro_x.kp;
+    flash_union_buffer[1].float_type = P_gyro_x.ki;
+    flash_union_buffer[2].float_type = P_angle_x.kp;
+    flash_union_buffer[3].float_type = P_angle_x.ki;
+    flash_union_buffer[4].float_type = P_speed.kp;
+    flash_union_buffer[5].float_type = P_speed.ki;
+    flash_union_buffer[6].float_type = P_servo_balance.kp;
+    flash_union_buffer[7].float_type = P_servo_balance.kd;
+    flash_union_buffer[8].float_type = P_servo.kp;
+    flash_union_buffer[9].float_type = P_servo.kd;
+    flash_union_buffer[10].float_type = server_err;
+    flash_union_buffer[11].float_type = mechanical_angle;
+    flash_union_buffer[12].float_type = P_gyro_x.kd;
+    flash_union_buffer[13].float_type = P_angle_x.kd;
+    flash_union_buffer[14].float_type = active_angle;
     write_flash();
 }
 
@@ -79,5 +92,19 @@ void flash_buffer_read(void)
     flash_buffer_clear();
 
     read_flash();
-    test = flash_union_buffer[0].float_type;
+    P_gyro_x.kp = flash_union_buffer[0].float_type ;
+    P_gyro_x.ki = flash_union_buffer[1].float_type ;
+    P_angle_x.kp = flash_union_buffer[2].float_type ;
+    P_angle_x.ki = flash_union_buffer[3].float_type ;
+    P_speed.kp = flash_union_buffer[4].float_type ;
+    P_speed.ki = flash_union_buffer[5].float_type ;
+    P_servo_balance.kp = flash_union_buffer[6].float_type ;
+    P_servo_balance.kd = flash_union_buffer[7].float_type ;
+    P_servo.kp = flash_union_buffer[8].float_type ;
+    P_servo.kd = flash_union_buffer[9].float_type ;
+    server_err = flash_union_buffer[10].float_type ;
+    mechanical_angle = flash_union_buffer[11].float_type ;
+    P_gyro_x.kd = flash_union_buffer[12].float_type ;
+    P_angle_x.kd = flash_union_buffer[13].float_type ;
+    active_angle = flash_union_buffer[14].float_type ;
 }

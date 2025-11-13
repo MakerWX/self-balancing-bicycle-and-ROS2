@@ -12,18 +12,18 @@ float accelerometer[3] = {0.0f, 0.0f, 0.0f};    //acc
 
 void Attitude_Init(void)
 {
-    IMU_QuaternionEKF_Init(100, 0.00001, 100000000, 0.9996, 0.001f,0); //ekf初始化
+    IMU_QuaternionEKF_Init(100, 0.0001, 10000000, 0.9996, 0.001f,0); //ekf初始化
     eulerAngle.roll_offset = 0;
     //===========================================================================================
 
-    gyroscopeOffset[0]=0;
-    gyroscopeOffset[1]=0;
-    gyroscopeOffset[2]=0;
+    gyroscopeOffset[0]=7;
+    gyroscopeOffset[1]=6;
+    gyroscopeOffset[2]=-5;
     //=============================================================================================
 
 }
 
-#define cheat_define 0.01 //0.0008
+#define cheat_define 0.002 //0.0008
 void Attitude_Calculate(void)
 {
     // replace this with actual gyroscope data in degrees/s
@@ -46,7 +46,7 @@ void Attitude_Calculate(void)
     //===============================================================================
     if(fabsf(gyroscope[0])<cheat_define) gyroscope[0]=0;
     if(fabsf(gyroscope[1])<cheat_define) gyroscope[1]=0;
-    if(fabsf(gyroscope[2])<cheat_define) gyroscope[2]=0;
+    if(fabsf(gyroscope[2])<2*cheat_define) gyroscope[2]=0;
 
 //===================================================================================================
     IMU_QuaternionEKF_Update(gyroscope[0],gyroscope[1],gyroscope[2],accelerometer[0],accelerometer[1],accelerometer[2]);

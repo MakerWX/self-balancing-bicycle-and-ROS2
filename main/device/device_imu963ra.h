@@ -13,10 +13,10 @@
 //====================================================硬件 SPI 驱动====================================================
 #define IMU963RA_SPI_SPEED          (10 * 1000 * 1000)                          // 硬件 SPI 速率
 #define IMU963RA_SPI                (SPI2_HOST)                                     // 硬件 SPI 号
-#define IMU963RA_SPC_PIN            (GPIO_NUM_40)                          // 硬件 SPI SCK 引脚
-#define IMU963RA_SDI_PIN            (GPIO_NUM_39)                          // 硬件 SPI MOSI 引脚
+#define IMU963RA_SPC_PIN            (GPIO_NUM_48)                          // 硬件 SPI SCK 引脚
+#define IMU963RA_SDI_PIN            (GPIO_NUM_47)                          // 硬件 SPI MOSI 引脚
 #define IMU963RA_SDO_PIN            (GPIO_NUM_38)                          // 硬件 SPI MISO 引脚
-#define IMU963RA_CS_PIN             (GPIO_NUM_47)                                    // CS 片选引脚
+#define IMU963RA_CS_PIN             (GPIO_NUM_39)                                    // CS 片选引脚
 #define IMU963RA_SPI_WP             -1
 #define IMU963RA_SPI_HD             -1
 #define IMU963RA_CS(x)              ((x) ? (gpio_high(IMU963RA_CS_PIN)) : (gpio_low(IMU963RA_CS_PIN)))
