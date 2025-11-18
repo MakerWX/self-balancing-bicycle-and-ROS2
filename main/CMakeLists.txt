@@ -6,6 +6,8 @@ idf_component_register(
     "device/device_key.c"
     "device/device_lora3a22.c"
     "device/device_servo.c"
+    "device/device_control_protocol.c"
+    "device/device_tcp_transceiver.c"
 
     "driver/driver_spi.c"
     "driver/driver_gpio.c"
@@ -15,6 +17,7 @@ idf_component_register(
     "driver/driver_flash.c"
     "driver/driver_encoder.c"
     "driver/driver_uart.c"
+    "driver/driver_wifi.c"
 
     "common/common_font.c"
 

@@ -5,6 +5,20 @@
 一辆动量轮驱动的自平衡单车，通过Wi-Fi/蓝牙和上位机连接，使用ros2在虚拟环境中显示车辆状态。通过上位机遥控或实体遥控器实现操控。
 
 ## 开发日志
+
+### 11.18
+    通信层开发:
+    - 实现WiFi AP模式(SSID: ESP32_Bicycle, IP: 192.168.4.1)
+    - 实现TCP服务器(端口8888, 50ms发送周期)
+    - 定义35字节通信协议(支持STATUS/COMMAND/MODE_SWITCH)
+    - 集成速度计算(M2编码器+陀螺仪融合)
+    - TCP实时发送: 线速度、角速度、姿态角、车辆状态
+    
+    新增文件:
+    - Driver: driver_wifi.h/c (WiFi AP驱动)
+    - Device: device_control_protocol.h/c (通信协议)
+    - Device: device_tcp_transceiver.h/c (TCP双向收发器)
+    
 ### 11.13
     遥控能跑
 

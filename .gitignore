@@ -1,3 +1,15 @@
 build/
 sdkconfig
 sdkconfig.old
+.qoder/
+AGENTS.md
+ESP32_IMPLEMENTATION_GUIDE.md
+BIDIRECTIONAL_CONTROL_DESIGN.md
+IMPLEMENTATION_ROADMAP.md
+migration_package/
+*.swp
+*.swo
+*~
+.DS_Store
+dependencies.lock
+managed_components/
